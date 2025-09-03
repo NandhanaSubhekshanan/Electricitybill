@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill Calculator</title>
+</head>
+<body>
+    <h2>Electricity Bill Calculator</h2>
+
+    <label>Customer ID: </label>
+    <input type="text" id="cust_id"><br><br>
+
+    <label>Customer Name: </label>
+    <input type="text" id="cust_name"><br><br>
+
+    <label>Type of Connection: </label>
+    <select id="connection_type">
+        <option value="house">House</option>
+        <option value="commercial">Commercial</option>
+    </select><br><br>
+
+    <label>No of Units: </label>
+    <input type="text" id="units"><br><br>
+
+    <label>Payment Method: </label>
+    <select id="payment_method">
+        <option value="netbanking">Netbanking (2% tax)</option>
+        <option value="credit">Credit Card (3.5% tax)</option>
+    </select><br><br>
+
+    <button id="calcBtn">Calculate Bill</button>
+
+    <div id="output" style="margin-top:20px; font-weight:bold;"></div>
+
+    <script>
+        function calculateBill() {
+            let custId = document.getElementById("cust_id").value;
+            let custName = document.getElementById("cust_name").value;
+            let type = document.getElementById("connection_type").value;
+            let units = parseInt(document.getElementById("units").value);
+            let payment = document.getElementById("payment_method").value;
+
+            if (isNaN(units) || units <= 0) {
+                document.getElementById("output").innerHTML = "Please enter valid units.";
+                return;
+            }
+
+            let bill = 0;
+
+            // House Tariff
+            if (type === "house") {
+                if (units <= 10) bill = units * 5;
+                else if (units <= 100) bill = (10 * 5) + (units - 10) * 10;
+                else if (units <= 200) bill = (10 * 5) + (90 * 10) + (units - 100) * 30;
+                else bill = (10 * 5) + (90 * 10) + (100 * 30) + (units - 200) * 80;
+            }
+            // Commercial Tariff
+            else {
+                if (units <= 10) bill = units * 10;
+                else if (units <= 100) bill = (10 * 10) + (units - 10) * 20;
+                else if (units <= 200) bill = (10 * 10) + (90 * 20) + (units - 100) * 60;
+                else bill = (10 * 10) + (90 * 20) + (100 * 60) + (units - 200) * 100;
+            }
+
+            // Apply Tax
+            let taxRate = payment === "netbanking" ? 0.02 : 0.035;
+            let taxAmount = bill * taxRate;
+            let totalBill = bill + taxAmount;
+
+            // Display
+            document.getElementById("output").innerHTML =
+                "Customer ID: " + custId + "<br>" +
+                "Customer Name: " + custName + "<br>" +
+                "Connection Type: " + type + "<br>" +
+                "Units: " + units + "<br>" +
+                "Base Bill: Rs. " + bill.toFixed(2) + "<br>" +
+                "Tax (" + (taxRate * 100) + "%): Rs. " + taxAmount.toFixed(2) + "<br>" +
+                "<b>Total Bill: Rs. " + totalBill.toFixed(2) + "</b>";
+        }
+
+        document.getElementById("calcBtn").addEventListener("click", calculateBill);
+    </script>
+</body>
+</html>
